@@ -254,7 +254,7 @@ final class Settings
 
     private function settingFromAttributes(array $attributes): Setting
     {
-        return (new Setting())->newFromBuilder($attributes);
+        return (new Setting)->newFromBuilder($attributes);
     }
 
     private function forgetCachedKey(string $key, ?Model $scope = null, ?int $tenantId = null): void
@@ -323,7 +323,7 @@ final class Settings
         }
 
         try {
-            $setting = new Setting();
+            $setting = new Setting;
             $schema = Schema::connection($setting->getConnectionName() ?: config('database.default'));
             $table = $setting->getTable();
 
