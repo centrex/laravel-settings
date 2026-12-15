@@ -12,7 +12,7 @@ final class LaravelSettingsServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->loadMigrationsFrom(__DIR__ . '/../database/migrations');
-        
+
         $this->app->booted(fn (): mixed => $this->app->make(Settings::class)->loadIntoConfig());
 
         if ($this->app->runningInConsole()) {
@@ -30,7 +30,7 @@ final class LaravelSettingsServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->mergeConfigFrom(__DIR__ . '/../config/config.php', 'settings');
-        $this->app->singleton(Settings::class, fn (): Settings => new Settings());
+        $this->app->singleton(Settings::class, fn (): Settings => new Settings);
         $this->app->alias(Settings::class, 'settings');
     }
 }

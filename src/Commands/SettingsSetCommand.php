@@ -32,8 +32,8 @@ final class SettingsSetCommand extends Command
     public function handle(): void
     {
         Settings::set($this->argument('key'), $this->castValue((string) $this->argument('value')), [
-            'group' => $this->option('group'),
-            'type' => $this->option('type') ?: 'string',
+            'group'    => $this->option('group'),
+            'type'     => $this->option('type') ?: 'string',
             'autoload' => !$this->option('no-autoload'),
         ]);
 
@@ -43,12 +43,12 @@ final class SettingsSetCommand extends Command
     private function castValue(string $value): mixed
     {
         return match ($this->option('type')) {
-            'integer' => (int) $value,
-            'float' => (float) $value,
-            'boolean' => filter_var($value, FILTER_VALIDATE_BOOLEAN),
+            'integer'       => (int) $value,
+            'float'         => (float) $value,
+            'boolean'       => filter_var($value, FILTER_VALIDATE_BOOLEAN),
             'array', 'json' => json_decode($value, true, flags: JSON_THROW_ON_ERROR),
-            'null' => null,
-            default => $value,
+            'null'          => null,
+            default         => $value,
         };
     }
 }

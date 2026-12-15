@@ -53,13 +53,13 @@ final class Setting extends Model
      * The attributes that should be cast.
      */
     protected $casts = [
-        'autoload'   => 'boolean',
+        'autoload'     => 'boolean',
         'is_encrypted' => 'boolean',
-        'is_locked' => 'boolean',
-        'metadata' => 'array',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-        'deleted_at' => 'datetime',
+        'is_locked'    => 'boolean',
+        'metadata'     => 'array',
+        'created_at'   => 'datetime',
+        'updated_at'   => 'datetime',
+        'deleted_at'   => 'datetime',
     ];
 
     public function __construct(array $attributes = [])
